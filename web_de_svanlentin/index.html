@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentine 💖</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: linear-gradient(180deg, #fff0f5, #fde2e8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* PÁGINAS */
+.page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px) scale(0.95);
+}
+
+/* TARJETA */
+.card {
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(30px);
+    padding: 48px;
+    border-radius: 32px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.18);
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+}
+
+/* FOTO PERFIL */
+.profile {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 26px;
+    box-shadow: 0 16px 35px rgba(0,0,0,.25);
+}
+
+/* TEXTO */
+h1 {
+    font-size: 2.1rem;
+    font-weight: 600;
+    color: #d63384;
+    margin-bottom: 32px;
+}
+.message {
+    color: #6c757d;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* BOTONES */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    height: 60px;
+}
+button {
+    padding: 14px 36px;
+    font-size: 1.1rem;
+    border-radius: 18px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+button:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.yes {
+    background: #ff4d6d;
+    color: white;
+    box-shadow: 0 12px 30px rgba(255,77,109,.45);
+}
+.no {
+    background: #e9ecef;
+    color: #495057;
+}
+
+/* FOTOS */
+.photos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+.photos img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+.extra-text {
+    margin-top: 26px;
+    font-size: 1.05rem;
+    color: #868e96;
+}
+
+/* PÁGINA NO */
+.white-page {
+    background: white;
+}
+.single-photo {
+    max-width: 90%;
+    max-height: 80vh;
+    border-radius: 26px;
+    box-shadow: 0 30px 60px rgba(0,0,0,.2);
+}
+</style>
+</head>
+<body>
+
+<!-- PÁGINA INICIAL -->
+<div class="page" id="page1">
+    <div class="card">
+        <img src="mm_mm.jpg" class="profile">
+        <h1>¿Quieres ser mi San Valentine?</h1>
+        <div class="buttons">
+            <button class="yes" id="btnYes">Sí</button>
+            <button class="no" id="btnNo">No</button>
+        </div>
+    </div>
+</div>
+
+<!-- PÁGINA SÍ -->
+<div class="page hidden" id="pageYes">
+    <div class="card">
+        <img src="im_gonna_ eat u.jpg" class="profile">
+        <p class="message">
+            Muchas gracias por estar conmigo aun sabiendo lo complicado que soy,
+            gracias por siempre apoyarme y nunca juzgarme,
+            gracias por llenar de color mis días.
+            <br><br>
+            <strong>Te amo mucho.</strong>
+        </p>
+        <div class="photos">
+            <img src="foto_2.jpeg">
+            <img src="foto_3.jpeg">
+            <img src="foto_4.jpeg">
+            <img src="foto_5.jpeg">
+        </div>
+        <p class="extra-text">
+            Cada recuerdo contigo es mi lugar favorito ❤️
+        </p>
+    </div>
+</div>
+
+<!-- PÁGINA NO -->
+<div class="page hidden white-page" id="pageNo">
+    <img src="are_we_dedaas.jpg" class="single-photo">
+</div>
+
+<!-- MÚSICA -->
+<audio id="musicPage1" loop>
+    <source src="le_pido_a_dios.mp3" type="audio/mpeg">
+</audio>
+<audio id="musicYes" loop>
+    <source src="tuyo.mp3" type="audio/mpeg">
+</audio>
+<audio id="musicNo" loop>
+    <source src="no_contesta.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const btnYes = document.getElementById("btnYes");
+const btnNo = document.getElementById("btnNo");
+const page1 = document.getElementById("page1");
+const pageYes = document.getElementById("pageYes");
+const pageNo = document.getElementById("pageNo");
+const musicPage1 = document.getElementById("musicPage1");
+const musicYes = document.getElementById("musicYes");
+const musicNo = document.getElementById("musicNo");
+
+let canClickNo = false;
+
+/* ===== INICIO: reproducir música página inicial ===== */
+window.addEventListener("load", ()=> {
+    musicPage1.play();
+});
+
+/* ===== BOTÓN NO SE MUEVE ===== */
+btnNo.addEventListener("mouseenter", ()=>{
+    if(canClickNo) return;
+    const x=Math.random()*85-42;
+    const y=Math.random()*30-15;
+    const r=Math.random()*14-7;
+    btnNo.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(0.93)`;
+});
+
+/* ===== DESPUÉS DE 1 MIN ===== */
+setTimeout(()=>{
+    canClickNo = true;
+    btnNo.style.transform="translate(0,0)";
+},60000);
+
+/* ===== CLICK NO ===== */
+btnNo.addEventListener("click", ()=>{
+    if(!canClickNo) return;
+    musicPage1.pause(); musicPage1.currentTime=0;
+    musicNo.play();
+    page1.classList.add("hidden");
+    pageNo.classList.remove("hidden");
+});
+
+/* ===== CLICK SÍ ===== */
+btnYes.addEventListener("click", ()=>{
+    musicPage1.pause(); musicPage1.currentTime=0;
+    musicYes.play();
+
+    // Latido botón SÍ
+    btnYes.style.transition="transform 0.6s ease-in-out";
+    btnYes.style.transform="scale(1.25)";
+    setInterval(()=>{
+        btnYes.style.transform = btnYes.style.transform==="scale(1.25)" ? "scale(1.3)" : "scale(1.25)";
+    },1000);
+
+    // Cambio de página
+    page1.classList.add("hidden");
+    setTimeout(()=>pageYes.classList.remove("hidden"),300);
+});
+</script>
+
+</body>
+</html>
